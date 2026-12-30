@@ -655,7 +655,9 @@ function hasUidFailure(text) {
 // The import budget, named once. It appears at TWO call sites (the first attempt and the
 // per-harness re-import) and it is quoted in the timeout message, so three places would be
 // three things that can drift apart. One constant, three readers.
-const IMPORT_BUDGET_MS = 120_000;
+// Cold import observed 80-138s (f8f325d 80s; ballistics trees 131/138s). 120s failed observed
+// cases; 150s gave ~8% headroom; 180s gives ~30% headroom while keeping fail-fast.
+const IMPORT_BUDGET_MS = 180_000;
 
 async function importGodot() {
   const importLog = join(logDir, 'import.log');
@@ -704,11 +706,11 @@ async function importGodot() {
     }
     if (result.code === 124) {
       // A TIMEOUT is not retried. The loop runs the IDENTICAL command against the IDENTICAL
-      // tree with the IDENTICAL 120_000 ms budget, and nothing clears .godot or the page
+      // tree with the IDENTICAL IMPORT_BUDGET_MS budget, and nothing clears .godot or the page
       // cache between attempts -- so attempt 2 is the same machine, the same tree and the
-      // same budget, and can only repeat the outcome. It costs 120 further seconds and it
-      // makes "TIMED OUT (120s x2)" read like a second chance at something variable, when
-      // the variable is the machine and not the attempt.
+      // same budget, and can only repeat the outcome. It would cost one more full budget and
+      // make "TIMED OUT (Nx2)" read like a second chance at something variable, when the
+      // variable is the machine and not the attempt.
       //
       // The KILL path is different and keeps its retry: the watcher polls at 250ms and kills
       // the import tree on a reimport loop or a uid failure, and a KILLED attempt is a
