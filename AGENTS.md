@@ -119,12 +119,16 @@ Xvfb on `:99` is expected to be already running. If not: `Xvfb :99 &`.
      assigned tasks with `herdr-amq task drain --me <handle>` and claim one with
      `herdr-amq task claim <id> --me <handle>` (or `herdr-amq task next --me <handle>`).
      Use the AMQ/task CLI for card transitions; never edit `.agent-mail/` files directly.
-   - **Reply selectively:** Reply on the original thread only when a message explicitly
-     requests action or asks a question. Informational broadcasts and acknowledgement-only
-     messages need no reply. For an actionable message, reply once with the result/evidence
-     or blocker, then continue the assigned work; never send an acknowledgement-only reply.
-     Use `herdr-amq reply --id <msg_id> --body @/tmp/shooter/reply.txt` (or the equivalent
-     `amq reply --me <handle> --root <queue-root> --id <msg_id> --body @...` form).
+   - **Reply selectively (no ack-only replies):** Reply on the original thread only when a
+     message explicitly requests action or asks a question. Informational broadcasts and
+     acknowledgement-only messages need no reply. For an actionable message, reply once with
+     the result/evidence or blocker, then continue the assigned work; never send an
+     acknowledgement-only reply. Use `herdr-amq reply --id <msg_id> --body @/tmp/shooter/reply.txt`
+     (or the equivalent `amq reply --me <handle> --root <queue-root> --id <msg_id> --body @...` form).
+   - **Task-state/proof updates are required (separate from chat):** No-ack-only does NOT mean silent.
+     When work moves or stalls, update the task card with CLI: claim/start, heartbeat/progress note,
+     block with reason, or done with proof. If blocked >15m or handing off, post one concise thread
+     update with evidence/blocker (not an ack).
    - **Do not manufacture work:** A doorbell wakes an available agent; it is not a reason
      to create a reply loop, duplicate a task, or idle while assigned work remains.
    - **Policy ownership:** Doorbells are delivery, not project policy. Project-specific rules
