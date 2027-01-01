@@ -1,8 +1,9 @@
-[gd_scene load_steps=10 format=4 uid="uid://clyb8jr7q2o6c"]
+[gd_scene load_steps=11 format=4 uid="uid://clyb8jr7q2o6c"]
 
 [ext_resource type="Script" uid="uid://bigw503dkolnc" path="res://addons/cabra.lat_shooters/src/world/attachment_scope_3d.gd" id="1_5rxxy"]
 [ext_resource type="Material" uid="uid://dmrw2ac44xeoj" path="res://src/weapons/material_ar15.tres" id="2_j4sc0"]
 [ext_resource type="Shader" uid="uid://c5onyak6rifo5" path="res://addons/cabra.lat_shooters/src/shaders/scope_lenses.gdshader" id="3_j4sc0"]
+[ext_resource type="Script" path="res://src/attachments/scope_reticle_runtime.gd" id="99_reticle"]
 
 [sub_resource type="Gradient" id="Gradient_i2wpg"]
 interpolation_mode = 2
@@ -109,3 +110,6 @@ remote_path = NodePath("../ScopeViewport/Camera3D")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.047257386, -0.069313824)
 current = true
 fov = 1.7187443
+
+[node name="ScopeReticle" type="Node3D" parent="ScopeViewport/Camera3D"]
+script = ExtResource("99_reticle")

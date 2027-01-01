@@ -1,8 +1,9 @@
-[gd_scene load_steps=13 format=4 uid="uid://bakdhh3k0awwd"]
+[gd_scene load_steps=14 format=4 uid="uid://bakdhh3k0awwd"]
 
 [ext_resource type="Script" uid="uid://bigw503dkolnc" path="res://addons/cabra.lat_shooters/src/world/attachment_scope_3d.gd" id="1_gx3gp"]
 [ext_resource type="Material" uid="uid://d4g4ecpev36jg" path="res://src/attachments/scopes/attachment_scope_guara_material.tres" id="2_8tse5"]
 [ext_resource type="Shader" uid="uid://c5onyak6rifo5" path="res://addons/cabra.lat_shooters/src/shaders/scope_lenses.gdshader" id="4_3wn2c"]
+[ext_resource type="Script" path="res://src/attachments/scope_reticle_runtime.gd" id="99_reticle"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_j4sc0"]
 albedo_color = Color(0.9999998, 0.8582753, 0.5717616, 1)
@@ -159,3 +160,6 @@ skeleton = NodePath("")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 transform = Transform3D(-4.371139e-08, 1, -4.371139e-08, 0, -4.371139e-08, -1, -1, -4.371139e-08, 1.9106855e-15, 0, 0, 0)
 shape = SubResource("ConvexPolygonShape3D_gx3gp")
+
+[node name="ScopeReticle" type="Node3D" parent="ScopeViewport/Camera3D"]
+script = ExtResource("99_reticle")
