@@ -182,10 +182,29 @@ func _a_calibre_mismatch_is_refused() -> void:
 func _every_refusal_carries_a_catalogued_reason() -> void:
 	# A reason a player reads is a translation, so every key must be enumerable and
 	# resolvable. A key nothing can render is a silent refusal wearing a name.
+	#
+	# Presence is checked against the PO catalogue (locale-independent). Using
+	# TranslationServer.translate() here depends on the active locale: in a clean
+	# headless env the locale may be "en", so a pt_BR-only entry would look
+	# "untranslated" even when the catalogue carries copy (the M2 runtime proof
+	# caught this: 5 false failures on 707398a). The PO is the source of record.
+	var po := FileAccess.get_file_as_string("res://locale/game.po")
 	for key in WeaponAssembly.all_reasons():
 		_check(not key.is_empty(), "reason key %s is non-empty" % key)
-		var translated: String = TranslationServer.translate(key)
-		_check(translated != "" and translated != key,
+		var has_msgid := po.contains('msgid "%s"' % key)
+		var has_copy := false
+		if has_msgid:
+			# msgstr must exist and not be empty for this msgid.
+			var needle := 'msgid "%s"' % key
+			var start := po.find(needle)
+			if start >= 0:
+				var rest := po.substr(start + needle.length(), 200)
+				# next line is msgstr "..."
+				var m := RegEx.new()
+				m.compile('msgstr\\s+"([^"]+)"')
+				var hit := m.search(rest)
+				has_copy = hit != null and hit.get_string(1) != ""
+		_check(has_msgid and has_copy,
 			"  %s has catalogue copy, or a refusal renders as a bare key" % key)
 	# And no refusal is a composed English sentence: the whole reason the key
 	# exists is that the string is owned by the catalogue.
