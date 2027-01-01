@@ -23,7 +23,7 @@ another host; the symptom is the same class: Godot cannot start before project c
 A minimal clean environment let the same binary report its version:
 
 ```bash
-env -i HOME="$HOME" PATH="/run/current-system/sw/bin:/usr/bin:/bin" \
+env -i HOME="$HOME" PATH="$HOME/.nix-profile/bin:/run/current-system/sw/bin:/usr/bin:/bin" \
   "$(command -v godot)" --version
 # => 4.7.1.stable.nixpkgs.a13da4feb
 ```
@@ -38,7 +38,8 @@ Do not wrap the wrapper in a short `timeout` (it waits on the lock).
 
 ```bash
 # From repo root. Keep env minimal; add only vars you need (e.g. DISPLAY for GPU runs).
-env -i HOME="$HOME" PATH="/run/current-system/sw/bin:/usr/bin:/bin" \
+# Include the directory that contains the Godot binary on PATH (or set GODOT_BIN).
+env -i HOME="$HOME" PATH="$HOME/.nix-profile/bin:/run/current-system/sw/bin:/usr/bin:/bin" \
   tools/godot-lock.sh --headless --path . --script res://addons/cabra.lat_shooters/test/validate_assets.gd
 ```
 
